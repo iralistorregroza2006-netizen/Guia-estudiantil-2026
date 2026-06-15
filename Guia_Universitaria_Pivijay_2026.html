@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Guía Universitaria 2026 · Pivijay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --blue:       #0B2D82;
+  --blue-mid:   #1A4CB5;
+  --blue-lite:  #EEF2FF;
+  --blue-pale:  #F5F7FF;
+  --violet:     #7C3AED;
+  --violet-lite:#F0EBFF;
+  --black:      #111827;
+  --gray-dark:  #374151;
+  --gray:       #6B7280;
+  --gray-lite:  #E5E7EB;
+  --white:      #FFFFFF;
+  --gold:       #D97706;
+  --green:      #059669;
+  --radius:     14px;
+  --shadow:     0 2px 12px rgba(11,45,130,.10);
+  --shadow-lg:  0 8px 32px rgba(11,45,130,.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--blue-pale);
+  color: var(--black);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--blue) 0%, #1638A8 50%, var(--violet) 100%);
+  color: var(--white);
+  padding: 36px 20px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position: absolute;
+  top:-60px; right:-60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.05);
+}
+.hero::after {
+  content:'';
+  position: absolute;
+  bottom:-80px; left:-40px;
+  width: 250px; height: 250px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  margin-bottom: 14px;
+  backdrop-filter: blur(6px);
+}
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(24px, 6vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.hero p {
+  font-size: clamp(13px, 3vw, 17px);
+  opacity: .88;
+  max-width: 560px;
+  margin: 0 auto 20px;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.stat {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  padding: 12px 20px;
+  min-width: 100px;
+}
+.stat-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  display: block;
+  line-height: 1;
+}
+.stat-lbl {
+  font-size: 11px;
+  opacity: .8;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ── STICKY NAV ── */
+.tabs-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(0,0,0,.10);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tabs-wrap::-webkit-scrollbar { display: none; }
+.tabs {
+  display: flex;
+  min-width: max-content;
+  border-bottom: 2px solid var(--gray-lite);
+}
+.tab-btn {
+  padding: 14px 18px;
+  border: none;
+  background: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab-btn:hover { color: var(--blue-mid); background: var(--blue-lite); }
+.tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+/* ── SECTIONS ── */
+.section { display: none; padding: 24px 16px 40px; max-width: 900px; margin: 0 auto; }
+.section.active { display: block; }
+
+/* ── SECTION HEADERS ── */
+.sec-header {
+  margin-bottom: 24px;
+}
+.sec-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  margin-bottom: 6px;
+}
+.sec-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(20px, 5vw, 28px);
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1.2;
+}
+.sec-sub {
+  font-size: 14px;
+  color: var(--gray-dark);
+  margin-top: 6px;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.card-head {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.card-body { padding: 0 20px 20px; }
+
+/* ── UNI INFO CARD ── */
+.uni-info-card {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.uni-info-card::after {
+  content:'';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.07);
+}
+.uni-logo-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  background: rgba(255,255,255,.2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: inline-block;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255,255,255,.25);
+}
+.uni-info-card h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.uni-info-card p {
+  font-size: 13px;
+  opacity: .9;
+  margin-bottom: 14px;
+}
+.uni-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.15);
+  color: var(--white);
+}
+.btn-link {
+  display: inline-block;
+  background: var(--white);
+  color: var(--blue);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .15s;
+}
+.btn-link:hover { transform: translateY(-1px); }
+
+/* ── PROGRAMS COUNT PILL ── */
+.prog-total {
+  background: var(--blue-lite);
+  border: 1px solid rgba(11,45,130,.15);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.prog-total-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+}
+.prog-total-text { font-size: 13px; color: var(--gray-dark); }
+.prog-total-text strong { color: var(--blue); }
+
+/* ── ACCORDION / FACULTY ── */
+.faculty-group { margin-bottom: 10px; }
+details.faculty {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+details.faculty[open] summary { border-bottom: 1px solid var(--gray-lite); }
+summary.fac-header {
+  list-style: none;
+  padding: 14px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  user-select: none;
+  transition: background .15s;
+}
+summary.fac-header::-webkit-details-marker { display: none; }
+summary.fac-header:hover { background: var(--blue-lite); }
+.fac-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.fac-info { flex: 1; }
+.fac-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--black);
+}
+.fac-count {
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 1px;
+}
+.fac-chevron {
+  font-size: 16px;
+  color: var(--gray);
+  transition: transform .2s;
+}
+details[open] .fac-chevron { transform: rotate(90deg); }
+.fac-programs {
+  padding: 12px 18px 16px;
+  display: grid;
+  gap: 6px;
+}
+.prog-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--gray-lite);
+  font-size: 13.5px;
+}
+.prog-item:last-child { border-bottom: none; }
+.prog-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue-mid);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+.prog-new {
+  font-size: 10px;
+  font-weight: 700;
+  background: #DCFCE7;
+  color: var(--green);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+.prog-cycles {
+  font-size: 10px;
+  background: #FEF3C7;
+  color: var(--gold);
+  border-radius: 4px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+
+/* ── OTHER UNIVERSITIES ── */
+.uni-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.uni-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow .2s;
+}
+.uni-card:hover { box-shadow: var(--shadow-lg); }
+.uni-card-top {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--gray-lite);
+}
+.uni-badge {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.uni-initial {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.uni-card-name {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--black);
+}
+.uni-card-city { font-size: 12px; color: var(--gray); margin-top: 2px; }
+.uni-type-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.badge-pub {
+  background: #DBEAFE;
+  color: #1D4ED8;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.badge-priv {
+  background: var(--violet-lite);
+  color: var(--violet);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.badge-alta {
+  background: #FEF3C7;
+  color: #92400E;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.uni-card-desc {
+  font-size: 12.5px;
+  color: var(--gray-dark);
+  line-height: 1.5;
+}
+.uni-card-body { padding: 14px 18px; flex: 1; }
+.uni-features { list-style: none; }
+.uni-features li {
+  font-size: 12.5px;
+  color: var(--gray-dark);
+  display: flex;
+  gap: 7px;
+  padding: 4px 0;
+}
+.uni-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+.uni-card-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--gray-lite);
+}
+.btn-uni {
+  display: block;
+  text-align: center;
+  background: var(--blue-lite);
+  color: var(--blue);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .15s;
+}
+.btn-uni:hover { background: #DBEAFE; }
+
+/* ── ICETEX ── */
+.icetex-intro {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--blue);
+}
+.icetex-intro h3 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.icetex-intro p { font-size: 13.5px; color: var(--gray-dark); }
+
+.plans-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin-bottom: 24px;
+}
+.plan-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.plan-head {
+  padding: 14px 18px;
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+}
+.plan-head.p30 { background: linear-gradient(135deg, #0B2D82, #1A4CB5); }
+.plan-head.p40 { background: linear-gradient(135deg, #1A4CB5, #2563EB); }
+.plan-head.psos { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+.plan-head h4 { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+.plan-head p { font-size: 11.5px; opacity: .88; }
+.plan-body { padding: 16px 18px; }
+.pay-bar-wrap { margin: 10px 0 14px; }
+.pay-bar-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--gray); margin-bottom: 5px; }
+.pay-bar {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--gray-lite);
+  overflow: hidden;
+  display: flex;
+}
+.pay-now { background: var(--blue); }
+.pay-after { background: var(--blue-lite); border: 1px solid rgba(11,45,130,.2); }
+.pay-legend { display: flex; gap: 14px; font-size: 11px; color: var(--gray); margin-top: 6px; }
+.pay-legend span { display: flex; align-items: center; gap: 5px; }
+.dot-now { width: 10px; height: 10px; border-radius: 2px; background: var(--blue); }
+.dot-after { width: 10px; height: 10px; border-radius: 2px; background: var(--blue-lite); border: 1px solid rgba(11,45,130,.3); }
+.plan-feature {
+  font-size: 12.5px;
+  color: var(--gray-dark);
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+}
+.plan-feature::before { content: '→'; color: var(--blue-mid); font-weight: 700; }
+
+.req-box {
+  background: var(--blue-lite);
+  border: 1px solid rgba(11,45,130,.15);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.req-box h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+.req-list { list-style: none; display: grid; gap: 7px; }
+.req-list li {
+  font-size: 13px;
+  color: var(--gray-dark);
+  display: flex;
+  gap: 8px;
+}
+.req-list li::before { content: '📌'; flex-shrink: 0; }
+
+.cta-icetex {
+  background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.cta-icetex h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+.cta-icetex p { font-size: 13px; opacity: .9; margin-bottom: 14px; }
+.btn-cta {
+  display: inline-block;
+  background: var(--white);
+  color: var(--blue);
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ── BECAS ── */
+.beca-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.beca-head {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.beca-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.beca-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 16px; color: var(--black); }
+.beca-inst { font-size: 12px; color: var(--gray); margin-top: 2px; }
+.beca-body { padding: 0 20px 20px; }
+.alert-violet {
+  background: var(--violet-lite);
+  border-left: 4px solid var(--violet);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.alert-violet p { font-size: 13px; color: #4C1D95; font-weight: 500; }
+.beca-detail-list { list-style: none; }
+.beca-detail-list li {
+  font-size: 13px;
+  color: var(--gray-dark);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--gray-lite);
+}
+.beca-detail-list li:last-child { border-bottom: none; }
+.beca-detail-list li::before { content: '✦'; color: var(--violet); font-size: 11px; margin-top: 3px; flex-shrink: 0; }
+
+/* ── STEPS / ADMISSION ── */
+.step-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 70px;
+  position: relative;
+}
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--gray-lite);
+  z-index: 0;
+}
+.step-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.step-label {
+  font-size: 10.5px;
+  text-align: center;
+  color: var(--gray);
+  margin-top: 6px;
+  max-width: 70px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.step-cards { display: grid; gap: 14px; }
+.step-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+}
+.step-card-num {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-card-content h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--black);
+  margin-bottom: 5px;
+}
+.step-card-content p { font-size: 12.5px; color: var(--gray-dark); line-height: 1.5; }
+.step-card-content .highlight {
+  background: var(--blue-lite);
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 600;
+}
+.step-card-content .warn {
+  background: #FEF3C7;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #92400E;
+  font-weight: 600;
+}
+
+.contact-box {
+  background: var(--blue);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 24px;
+}
+.contact-box h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.contact-items { display: grid; gap: 8px; }
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  opacity: .92;
+}
+.contact-item a { color: #93C5FD; text-decoration: underline; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  color: #9CA3AF;
+  padding: 24px 20px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 40px;
+}
+footer strong { color: var(--white); }
+footer a { color: #93C5FD; }
+
+/* ── MISC ── */
+.divider { height: 1px; background: var(--gray-lite); margin: 24px 0; }
+.note-box {
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: #9A3412;
+}
+.note-box strong { font-weight: 700; }
+
+@media (max-width: 480px) {
+  .hero { padding: 28px 16px 22px; }
+  .uni-grid { grid-template-columns: 1fr; }
+  .plans-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🎓 Voluntariado al Territorio · Unimagdalena</div>
+  <h1>Tu Guía Universitaria<br>2026</h1>
+  <p>Todo lo que necesitas saber para ingresar a la educación superior en la Costa Caribe</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">35</span>
+      <span class="stat-lbl">Programas Unimagdalena 2026-II</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">8</span>
+      <span class="stat-lbl">Universidades en la Costa</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">0%</span>
+      <span class="stat-lbl">Matrícula Talento Magdalena</span>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY TABS -->
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab('unimagdalena')" role="tab">🏛️ Unimagdalena</button>
+    <button class="tab-btn" onclick="showTab('otras')" role="tab">🗺️ Otras Universidades</button>
+    <button class="tab-btn" onclick="showTab('icetex')" role="tab">💳 Financiación ICETEX</button>
+    <button class="tab-btn" onclick="showTab('becas')" role="tab">🏆 Becas</button>
+    <button class="tab-btn" onclick="showTab('admision')" role="tab">📋 Admisión</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     TAB 1 · UNIMAGDALENA
+═══════════════════════════════════════ -->
+<section id="tab-unimagdalena" class="section active">
+
+  <div class="uni-info-card">
+    <div class="uni-logo-text">UNIMAGDALENA</div>
+    <h2>Universidad del Magdalena</h2>
+    <p>Institución pública departamental con sede en Santa Marta. Acreditada por Alta Calidad y única universidad de Latinoamérica acreditada como "Universidad Comprometida" (Engaged University).</p>
+    <div class="uni-tags">
+      <span class="tag">🏛️ Pública</span>
+      <span class="tag">📍 Santa Marta</span>
+      <span class="tag">⭐ Alta Calidad</span>
+      <span class="tag">🌍 Engaged University</span>
+    </div>
+    <a href="https://admisiones.unimagdalena.edu.co/VistaAdmisiones.jsp" target="_blank" class="btn-link">
+      📌 Inscripciones 2026-II →
+    </a>
+  </div>
+
+  <div class="prog-total">
+    <div class="prog-total-num">35</div>
+    <div class="prog-total-text">
+      programas de pregrado <strong>presencial</strong> en 2026-II<br>
+      <span style="font-size:11px;color:var(--gray)">Inscripciones hasta el 18 de junio de 2026 · Valor: $124.500</span>
+    </div>
+  </div>
+
+  <div class="sec-eyebrow">Oferta académica por facultad</div>
+
+  <!-- FAC 1: CIENCIAS DE LA SALUD -->
+  <div class="faculty-group">
+    <details class="faculty">
+      <summary class="fac-header">
+        <div class="fac-icon" style="background:#EFF6FF;">🏥</div>
+        <div class="fac-info">
+          <div class="fac-name">Facultad de Ciencias de la Salud</div>
+          <div class="fac-count">4 programas presenciales</div>
+        </div>
+        <span class="fac-chevron">›</span>
+      </summary>
+      <div class="fac-programs">
+        <div class="prog-item"><span class="prog-dot"></span> Medicina</div>
+        <div class="prog-item"><span class="prog-dot"></span> Odontología</div>
+        <div class="prog-item"><span class="prog-dot"></span> Enfermería</div>
+        <div class="prog-item"><span class="prog-dot"></span> Psicología</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- FAC 2: INGENIERÍA -->
+  <div class="faculty-group">
+    <details class="faculty">
+      <summary class="fac-header">
+        <div class="fac-icon" style="background:#F0FDF4;">⚙️</div>
+        <div class="fac-info">
+          <div class="fac-name">Facultad de Ingeniería</div>
+          <div class="fac-count">10 programas presenciales</div>
+        </div>
+        <span class="fac-chevron">›</span>
+      </summary>
+      <div class="fac-programs">
+        <div class="prog-item"><span class="prog-dot"></span> Ingeniería Agronómica</div>
+        <div class="prog-item"><span class="prog-dot"></span> Ingeniería Ambiental y Sanitaria</div>
+        <div class="prog-item"><span class="prog-dot"></span> Ingeniería Civil</div>
+        <div class="prog-item"><span class="prog-dot"></span> Ingeniería de Sistemas</div>
+        <div class="prog-item"><span class="prog-dot"></span> Ingeniería Electrónica</div>
+        <div class="prog-item"><span class="prog-dot"></span> Ingeniería en Ciencia de Datos <span class="prog-new">NUEVO</span></div>
+        <div class="prog-item"><span class="prog-dot"></span> Ingeniería Energética <span class="prog-new">NUEVO</span></div>
+        <div class="prog-item"><span class="prog-dot"></span> Ingeniería Industrial</div>
+        <div class="prog-item"><span class="prog-dot"></span> Ingeniería Marino-Costera</div>
+        <div class="prog-item"><span class="prog-dot"></span> Ingeniería Pesquera</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- FAC 3: CIENCIAS EMPRESARIALES -->
+  <div class="faculty-group">
+    <details class="faculty">
+      <summary class="fac-header">
+        <div class="fac-icon" style="background:#FFF7ED;">📊</div>
+        <div class="fac-info">
+          <div class="fac-name">Facultad de Ciencias Empresariales y Económicas</div>
+          <div class="fac-count">8 programas presenciales</div>
+        </div>
+        <span class="fac-chevron">›</span>
+      </summary>
+      <div class="fac-programs">
+        <div class="prog-item"><span class="prog-dot"></span> Administración de Empresas <span class="prog-new" style="background:#DBEAFE;color:#1D4ED8;">ALTA CALIDAD</span></div>
+        <div class="prog-item"><span class="prog-dot"></span> Administración de Empresas Turísticas y Hoteleras <span class="prog-cycles">Ciclos propedéuticos</span></div>
+        <div class="prog-item"><span class="prog-dot"></span> Administración de la Seguridad y Salud en el Trabajo <span class="prog-cycles">Ciclos propedéuticos</span></div>
+        <div class="prog-item"><span class="prog-dot"></span> Administración Pública <span class="prog-cycles">Ciclos propedéuticos</span></div>
+        <div class="prog-item"><span class="prog-dot"></span> Contaduría Pública</div>
+        <div class="prog-item"><span class="prog-dot"></span> Economía</div>
+        <div class="prog-item"><span class="prog-dot"></span> Gestión Cultural y de Industrias Creativas</div>
+        <div class="prog-item"><span class="prog-dot"></span> Negocios Internacionales</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- FAC 4: HUMANIDADES -->
+  <div class="faculty-group">
+    <details class="faculty">
+      <summary class="fac-header">
+        <div class="fac-icon" style="background:#F5F3FF;">📚</div>
+        <div class="fac-info">
+          <div class="fac-name">Facultad de Humanidades</div>
+          <div class="fac-count">4 programas presenciales</div>
+        </div>
+        <span class="fac-chevron">›</span>
+      </summary>
+      <div class="fac-programs">
+        <div class="prog-item"><span class="prog-dot"></span> Antropología</div>
+        <div class="prog-item"><span class="prog-dot"></span> Cine y Audiovisuales</div>
+        <div class="prog-item"><span class="prog-dot"></span> Derecho</div>
+        <div class="prog-item"><span class="prog-dot"></span> Historia y Patrimonio</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- FAC 5: CIENCIAS BÁSICAS -->
+  <div class="faculty-group">
+    <details class="faculty">
+      <summary class="fac-header">
+        <div class="fac-icon" style="background:#F0FDFA;">🔬</div>
+        <div class="fac-info">
+          <div class="fac-name">Facultad de Ciencias Básicas</div>
+          <div class="fac-count">2 programas presenciales</div>
+        </div>
+        <span class="fac-chevron">›</span>
+      </summary>
+      <div class="fac-programs">
+        <div class="prog-item"><span class="prog-dot"></span> Biología</div>
+        <div class="prog-item"><span class="prog-dot"></span> Química <span class="prog-new">NUEVO 2026</span></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- FAC 6: CIENCIAS DE LA EDUCACIÓN -->
+  <div class="faculty-group">
+    <details class="faculty">
+      <summary class="fac-header">
+        <div class="fac-icon" style="background:#FDF4FF;">✏️</div>
+        <div class="fac-info">
+          <div class="fac-name">Facultad de Ciencias de la Educación</div>
+          <div class="fac-count">12 licenciaturas presenciales</div>
+        </div>
+        <span class="fac-chevron">›</span>
+      </summary>
+      <div class="fac-programs">
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Artes</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Ciencias Naturales y Educación Ambiental</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Educación Campesina y Rural</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Educación Infantil</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Etnoeducación</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Informática</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Lenguas Extranjeras con Énfasis en Inglés</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Literatura y Lengua Castellana</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Matemáticas</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Preescolar</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Química</div>
+        <div class="prog-item"><span class="prog-dot"></span> Licenciatura en Tecnología</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="note-box">
+    <strong>📌 Nota:</strong> Esta lista corresponde a los programas presenciales que Unimagdalena ofrece regularmente. Para el periodo 2026-II específicamente se habilitaron 35 programas. Verifica la disponibilidad de cupos para cada programa en la plataforma oficial de admisiones.
+  </div>
+
+  <div style="text-align:center;margin-top:20px;">
+    <a href="https://www.unimagdalena.edu.co/OfertaAcademica/Pregrado?nivel=1" target="_blank" class="btn-link" style="background:var(--blue);color:var(--white);">
+      Ver oferta completa oficial →
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TAB 2 · OTRAS UNIVERSIDADES
+═══════════════════════════════════════ -->
+<section id="tab-otras" class="section">
+
+  <div class="sec-header">
+    <div class="sec-eyebrow">Costa Caribe Colombiana</div>
+    <div class="sec-title">Otras Opciones Universitarias</div>
+    <div class="sec-sub">Universidades públicas y privadas con presencia en la región. Haz clic en "Ver oferta" para explorar sus programas en el sitio oficial.</div>
+  </div>
+
+  <div class="uni-grid">
+
+    <!-- UNINORTE -->
+    <div class="uni-card">
+      <div class="uni-card-top">
+        <div class="uni-badge">
+          <div class="uni-initial" style="background:#CC0000;">UN</div>
+          <div>
+            <div class="uni-card-name">Universidad del Norte</div>
+            <div class="uni-card-city">📍 Barranquilla, Atlántico</div>
+          </div>
+        </div>
+        <div class="uni-type-badges">
+          <span class="badge-priv">Privada</span>
+          <span class="badge-alta">Alta Calidad</span>
+        </div>
+        <div class="uni-card-desc">Una de las mejores universidades del Caribe colombiano. Fundada en 1966. Campus moderno en Km 5 vía Puerto Colombia.</div>
+      </div>
+      <div class="uni-card-body">
+        <ul class="uni-features">
+          <li>27 programas de pregrado presencial</li>
+          <li>Áreas: Ingenierías, Salud (Medicina, Odontología, Enfermería), Derecho, Negocios, Artes, Psicología, Educación</li>
+          <li>Todos los programas de ingeniería con acreditación ABET</li>
+          <li>Inscripciones 2026-II: hasta el 19 de junio de 2026</li>
+        </ul>
+      </div>
+      <div class="uni-card-foot">
+        <a href="https://www.uninorte.edu.co/web/admisiones-pregrado" target="_blank" class="btn-uni">🌐 Ver admisiones: uninorte.edu.co</a>
+      </div>
+    </div>
+
+    <!-- UNICARTAGENA -->
+    <div class="uni-card">
+      <div class="uni-card-top">
+        <div class="uni-badge">
+          <div class="uni-initial" style="background:#0A5C36;">UC</div>
+          <div>
+            <div class="uni-card-name">Universidad de Cartagena</div>
+            <div class="uni-card-city">📍 Cartagena, Bolívar</div>
+          </div>
+        </div>
+        <div class="uni-type-badges">
+          <span class="badge-pub">Pública</span>
+          <span class="badge-alta">Alta Calidad</span>
+        </div>
+        <div class="uni-card-desc">Primera universidad pública de Colombia con acreditación internacional. Acreditación institucional: Resolución N° 003095 del 18 de marzo de 2024.</div>
+      </div>
+      <div class="uni-card-body">
+        <ul class="uni-features">
+          <li>Programas en Medicina, Derecho, Ingenierías, Ciencias Económicas, Educación</li>
+          <li>Matrícula pública: valor accesible según estrato</li>
+          <li>Cupos especiales para comunidades indígenas, afro, víctimas del conflicto</li>
+          <li>Valor inscripción 2026-I: $166.704 (referencia)</li>
+        </ul>
+      </div>
+      <div class="uni-card-foot">
+        <a href="https://unicartagena.edu.co/pregrados" target="_blank" class="btn-uni">🌐 Ver oferta: unicartagena.edu.co</a>
+      </div>
+    </div>
+
+    <!-- UNIATLÁNTICO -->
+    <div class="uni-card">
+      <div class="uni-card-top">
+        <div class="uni-badge">
+          <div class="uni-initial" style="background:#003087;">UA</div>
+          <div>
+            <div class="uni-card-name">Universidad del Atlántico</div>
+            <div class="uni-card-city">📍 Barranquilla, Atlántico</div>
+          </div>
+        </div>
+        <div class="uni-type-badges">
+          <span class="badge-pub">Pública</span>
+        </div>
+        <div class="uni-card-desc">La universidad pública con mayor número de estudiantes en el Caribe colombiano. Fundada en 1941. Más de 24.000 estudiantes activos.</div>
+      </div>
+      <div class="uni-card-body">
+        <ul class="uni-features">
+          <li>Amplia oferta en Bellas Artes, Ingeniería, Ciencias Básicas, Educación, Química, Nutrición</li>
+          <li>Inscripciones 2026-II: ya abiertas</li>
+          <li>Bachilleres 2026 pueden inscribirse con su número de citación ICFES</li>
+          <li>Matrícula pública: excelente relación calidad-precio</li>
+        </ul>
+      </div>
+      <div class="uni-card-foot">
+        <a href="https://www.uniatlantico.edu.co/admisiones-y-registro-academico/" target="_blank" class="btn-uni">🌐 Ver admisiones: uniatlantico.edu.co</a>
+      </div>
+    </div>
+
+    <!-- CECAR -->
+    <div class="uni-card">
+      <div class="uni-card-top">
+        <div class="uni-badge">
+          <div class="uni-initial" style="background:#D97706;">CE</div>
+          <div>
+            <div class="uni-card-name">CECAR</div>
+            <div class="uni-card-city">📍 Sincelejo, Sucre</div>
+          </div>
+        </div>
+        <div class="uni-type-badges">
+          <span class="badge-priv">Privada</span>
+        </div>
+        <div class="uni-card-desc">Corporación Universitaria del Caribe. Carretera Troncal de Occidente Km. 1, vía Corozal, Sincelejo. Más de 20 programas en 3 modalidades.</div>
+      </div>
+      <div class="uni-card-body">
+        <ul class="uni-features">
+          <li>Programas en Derecho, Psicología, Arquitectura, Ingenierías, Contaduría, Administración, Economía</li>
+          <li>Oferta presencial, distancia y virtual</li>
+          <li>77 docentes categorizados por MinCiencias</li>
+          <li>Buena opción si vives en la subregión Montes de María / Sucre</li>
+        </ul>
+      </div>
+      <div class="uni-card-foot">
+        <a href="https://cecar.edu.co/programas" target="_blank" class="btn-uni">🌐 Ver programas: cecar.edu.co</a>
+      </div>
+    </div>
+
+    <!-- SERGIO ARBOLEDA SANTA MARTA -->
+    <div class="uni-card">
+      <div class="uni-card-top">
+        <div class="uni-badge">
+          <div class="uni-initial" style="background:#1D4ED8;">SA</div>
+          <div>
+            <div class="uni-card-name">Universidad Sergio Arboleda</div>
+            <div class="uni-card-city">📍 Santa Marta, Magdalena</div>
+          </div>
+        </div>
+        <div class="uni-type-badges">
+          <span class="badge-priv">Privada</span>
+          <span class="badge-alta">Alta Calidad Multicampus</span>
+        </div>
+        <div class="uni-card-desc">Seccional Santa Marta desde 1994. Acreditación Institucional de Alta Calidad Multicampus: Resolución 003659 del 5 de abril de 2019.</div>
+      </div>
+      <div class="uni-card-body">
+        <ul class="uni-features">
+          <li>Programas en Derecho, Economía, Administración de Empresas, Comunicación Social, Ingeniería de Sistemas</li>
+          <li>Campus en el corazón de Santa Marta</li>
+          <li>Sede principal: Bogotá, con extensión en Santa Marta y Barranquilla</li>
+          <li>Enfoque en áreas turísticas, económicas y jurídicas</li>
+        </ul>
+      </div>
+      <div class="uni-card-foot">
+        <a href="https://www.usergioarboleda.edu.co/santamarta/" target="_blank" class="btn-uni">🌐 Ver oferta: usergioarboleda.edu.co/santamarta</a>
+      </div>
+    </div>
+
+    <!-- SIMÓN BOLÍVAR -->
+    <div class="uni-card">
+      <div class="uni-card-top">
+        <div class="uni-badge">
+          <div class="uni-initial" style="background:#065F46;">SB</div>
+          <div>
+            <div class="uni-card-name">Universidad Simón Bolívar</div>
+            <div class="uni-card-city">📍 Barranquilla, Atlántico</div>
+          </div>
+        </div>
+        <div class="uni-type-badges">
+          <span class="badge-priv">Privada</span>
+          <span class="badge-alta">Alta Calidad</span>
+        </div>
+        <div class="uni-card-desc">Fundada en 1972. Tercera institución de Barranquilla en obtener acreditación de alta calidad. Sede también en Cúcuta.</div>
+      </div>
+      <div class="uni-card-body">
+        <ul class="uni-features">
+          <li>21 programas de pregrado</li>
+          <li>Áreas: Salud, Ingenierías (con laboratorios de genética y neurociencias), Derecho, Ciencias Sociales, Educación</li>
+          <li>6 doctorados propios, 16 maestrías</li>
+          <li>Reconocida por Sapiens Research como una de las más innovadoras</li>
+        </ul>
+      </div>
+      <div class="uni-card-foot">
+        <a href="https://www.unisimon.edu.co/pregrados" target="_blank" class="btn-uni">🌐 Ver oferta: unisimon.edu.co</a>
+      </div>
+    </div>
+
+    <!-- UCC SANTA MARTA -->
+    <div class="uni-card">
+      <div class="uni-card-top">
+        <div class="uni-badge">
+          <div class="uni-initial" style="background:#7C3AED;">UC</div>
+          <div>
+            <div class="uni-card-name">Universidad Cooperativa de Colombia</div>
+            <div class="uni-card-city">📍 Santa Marta, Magdalena</div>
+          </div>
+        </div>
+        <div class="uni-type-badges">
+          <span class="badge-priv">Privada · Economía Solidaria</span>
+        </div>
+        <div class="uni-card-desc">Institución privada de economía solidaria con sede en Santa Marta. Red nacional de campus en todo el país.</div>
+      </div>
+      <div class="uni-card-body">
+        <ul class="uni-features">
+          <li>Programas en Salud, Derecho, Educación, Ingeniería y Ciencias Económicas</li>
+          <li>Modelo cooperativo: valores de solidaridad y comunidad</li>
+          <li>Presencia en 18 ciudades de Colombia</li>
+          <li>Consulta la oferta específica para la sede Santa Marta en su sitio oficial</li>
+        </ul>
+      </div>
+      <div class="uni-card-foot">
+        <a href="https://www.ucc.edu.co/" target="_blank" class="btn-uni">🌐 Ver oferta: ucc.edu.co</a>
+      </div>
+    </div>
+
+  </div><!-- /uni-grid -->
+
+  <div class="note-box" style="margin-top:20px;">
+    <strong>⚠️ Importante:</strong> Los valores de matrícula de las universidades privadas varían significativamente por programa. Consulta directamente en cada sitio oficial para obtener información actualizada sobre costos y procesos de admisión.
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════
+     TAB 3 · ICETEX
+═══════════════════════════════════════ -->
+<section id="tab-icetex" class="section">
+
+  <div class="sec-header">
+    <div class="sec-eyebrow">Financiación Estudiantil</div>
+    <div class="sec-title">ICETEX · Tu Crédito Educativo</div>
+    <div class="sec-sub">El ICETEX es la entidad del Estado colombiano que otorga créditos educativos. Financia hasta el 100% de tu matrícula con diferentes opciones de pago. La convocatoria 2026-II está abierta.</div>
+  </div>
+
+  <div class="icetex-intro">
+    <h3>¿Cómo funciona?</h3>
+    <p>El ICETEX te presta el dinero para pagar tu carrera. Tú eliges cuánto pagar mientras estudias y cuánto dejar para después de graduarte. <strong>No necesitas aval ni fiador para algunos planes.</strong> La tasa de interés es regulada por el Estado.</p>
+  </div>
+
+  <div class="plans-grid">
+
+    <!-- PLAN 30% -->
+    <div class="plan-card">
+      <div class="plan-head p30">
+        <h4>Alianza + Futuro 30 %</h4>
+        <p>Pagas poco mientras estudias</p>
+      </div>
+      <div class="plan-body">
+        <div class="pay-bar-wrap">
+          <div class="pay-bar-label"><span>Mientras estudias</span><span>Al graduarte</span></div>
+          <div class="pay-bar">
+            <div class="pay-now" style="width:30%;"></div>
+            <div class="pay-after" style="width:70%;"></div>
+          </div>
+          <div class="pay-legend">
+            <span><span class="dot-now"></span>30% durante la U</span>
+            <span><span class="dot-after"></span>70% al graduarte</span>
+          </div>
+        </div>
+        <div class="plan-feature">Financia matrícula de pregrado o posgrado</div>
+        <div class="plan-feature">Aplica para IES con convenio "Alianza + Futuro"</div>
+        <div class="plan-feature">Tasa con aporte solidario: IPC + 3 % (≈ 8,25 % E.A., 2026)</div>
+      </div>
+    </div>
+
+    <!-- PLAN 40% -->
+    <div class="plan-card">
+      <div class="plan-head p40">
+        <h4>Alianza + Futuro 40 %</h4>
+        <p>Plan Talento STEM / Salud</p>
+      </div>
+      <div class="plan-body">
+        <div class="pay-bar-wrap">
+          <div class="pay-bar-label"><span>Mientras estudias</span><span>Al graduarte</span></div>
+          <div class="pay-bar">
+            <div class="pay-now" style="width:40%;"></div>
+            <div class="pay-after" style="width:60%;"></div>
+          </div>
+          <div class="pay-legend">
+            <span><span class="dot-now"></span>40% durante la U</span>
+            <span><span class="dot-after"></span>60% al graduarte</span>
+          </div>
+        </div>
+        <div class="plan-feature">Disponible para programas de STEM (ciencias, tecnología, ingeniería, matemáticas) y Ciencias de la Salud</div>
+        <div class="plan-feature">Modalidad mediano plazo</div>
+        <div class="plan-feature">Financiación de hasta el 100 % de la matrícula</div>
+      </div>
+    </div>
+
+    <!-- CRÉDITO SOSTENIMIENTO -->
+    <div class="plan-card">
+      <div class="plan-head psos">
+        <h4>Crédito de Sostenimiento</h4>
+        <p>Para gastos de vida · Solo IES públicas</p>
+      </div>
+      <div class="plan-body">
+        <div class="pay-bar-wrap">
+          <div class="pay-bar-label"><span>Apoyo mensual</span></div>
+          <div class="pay-bar" style="background:var(--violet-lite);">
+            <div class="pay-now" style="width:100%;background:#7C3AED;"></div>
+          </div>
+        </div>
+        <div class="plan-feature">Hasta <strong>4 SMLMV</strong> por semestre (2026-II) para estudiantes en universidades públicas</div>
+        <div class="plan-feature">Cubre gastos de vivienda, alimentación y transporte</div>
+        <div class="plan-feature">Especialmente útil si estudias lejos de tu hogar (ej. en Santa Marta)</div>
+        <div class="plan-feature">Convocatoria 2026-II: ya abierta</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="req-box">
+    <h4>📋 Requisitos básicos para solicitar crédito ICETEX</h4>
+    <ul class="req-list">
+      <li>Ser ciudadano colombiano</li>
+      <li>Estar admitido en un programa técnico, tecnológico o universitario en una IES registrada en el SNIES</li>
+      <li>Para primer semestre: puntaje Saber 11 según tabla del ICETEX para tu municipio (descarga en web.icetex.gov.co)</li>
+      <li>Para segundo semestre en adelante: promedio de notas ≥ 3.4 en el último periodo cursado</li>
+      <li>No haber perdido derechos en el ICETEX por incumplimiento previo</li>
+    </ul>
+  </div>
+
+  <div class="cta-icetex">
+    <h4>🌐 Solicita tu crédito ahora</h4>
+    <p>La convocatoria 2026-II está abierta. Aplica en línea a través del portal oficial del ICETEX.</p>
+    <a href="https://web.icetex.gov.co/creditos" target="_blank" class="btn-cta">Ir a web.icetex.gov.co/creditos →</a>
+  </div>
+
+  <div class="note-box" style="margin-top:16px;">
+    <strong>💡 Dato clave:</strong> Puedes combinar el ICETEX con otros beneficios como el Crédito de Sostenimiento (gastos de vida) y las becas institucionales. Consulta siempre la información actualizada en el sitio oficial porque las condiciones varían cada semestre.
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════
+     TAB 4 · BECAS
+═══════════════════════════════════════ -->
+<section id="tab-becas" class="section">
+
+  <div class="sec-header">
+    <div class="sec-eyebrow">Oportunidades de Gratuidad</div>
+    <div class="sec-title">Becas y Apoyos</div>
+    <div class="sec-sub">Existen becas que pueden cubrir desde el 50% hasta el 100% de tu matrícula. Aquí están las más relevantes para estudiantes del Magdalena.</div>
+  </div>
+
+  <!-- TALENTO MAGDALENA -->
+  <div class="beca-card">
+    <div class="beca-head">
+      <div class="beca-icon" style="background:var(--blue-lite);">🌟</div>
+      <div>
+        <div class="beca-title">Talento Magdalena</div>
+        <div class="beca-inst">Universidad del Magdalena · Programa oficial</div>
+      </div>
+    </div>
+    <div class="beca-body">
+      <div class="alert-violet">
+        <p>⭐ <strong>¡Pivijay aplica!</strong> Esta beca es exclusiva para estudiantes de municipios del Magdalena no certificados en educación — como Pivijay. Si sacas uno de los mejores puntajes Saber 11 en tu colegio, puedes acceder a la Universidad del Magdalena sin pagar matrícula.</p>
+      </div>
+      <ul class="beca-detail-list">
+        <li><strong>¿Qué es?</strong> Beca de gratuidad completa: cubre el 100% del valor de la matrícula universitaria</li>
+        <li><strong>¿Quién puede aplicar?</strong> Bachilleres de instituciones <em>oficiales</em> de municipios no certificados en educación del Magdalena (incluye Pivijay)</li>
+        <li><strong>Requisito clave:</strong> Obtener el 1° o 2° mejor puntaje individual en Saber 11 de tu institución</li>
+        <li><strong>Beneficios adicionales:</strong> Cupo directo en Unimagdalena, apoyo económico de 0,5 SMLMV por semestre para textos y materiales, acceso al programa de almuerzos y refrigerios, acompañamiento académico y psicosocial</li>
+        <li><strong>Impacto:</strong> Más de 3.200 jóvenes beneficiados en el Magdalena a febrero de 2026</li>
+        <li><strong>Inscripciones 2026-II:</strong> Convocatoria abierta — Acuerdo Académico N° 12 de 2026</li>
+        <li><strong>Más info:</strong> unimagdalena.edu.co/PresentacionMicrositio/Micrositios/19</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- AYUDANTÍAS UNIMAGDALENA -->
+  <div class="beca-card">
+    <div class="beca-head">
+      <div class="beca-icon" style="background:#DBEAFE;">🤝</div>
+      <div>
+        <div class="beca-title">Ayudantías Administrativas y Académicas</div>
+        <div class="beca-inst">Bienestar Universitario · Universidad del Magdalena</div>
+      </div>
+    </div>
+    <div class="beca-body">
+      <ul class="beca-detail-list">
+        <li><strong>¿Qué es?</strong> Apoyo económico semestral a estudiantes que realizan labores administrativas o académicas dentro de la universidad</li>
+        <li><strong>¿Quién puede aplicar?</strong> Estudiantes activos de Unimagdalena con buen rendimiento académico</li>
+        <li><strong>¿Cuándo aplicar?</strong> Cada semestre, mediante convocatoria de la Dirección de Bienestar Universitario (Resolución N° 063 de 2026 para 2026-I)</li>
+        <li><strong>Más info:</strong> ayudantias.unimagdalena.edu.co</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ICETEX FONDOS ESPECIALES -->
+  <div class="beca-card">
+    <div class="beca-head">
+      <div class="beca-icon" style="background:#F0EBFF;">🏛️</div>
+      <div>
+        <div class="beca-title">Fondos Especiales ICETEX</div>
+        <div class="beca-inst">Instituto Colombiano de Crédito Educativo</div>
+      </div>
+    </div>
+    <div class="beca-body">
+      <ul class="beca-detail-list">
+        <li><strong>Fondo de Comunidades Negras:</strong> Crédito condonable para colombianos afrodescendientes. Convocatoria con condonación del 100% de intereses activa hasta el 16 de junio de 2026.</li>
+        <li><strong>Plan de Oportunidades 2026:</strong> Nuevo programa de apoyo. Verifica elegibilidad desde el 9 de junio de 2026 en el portal del ICETEX.</li>
+        <li><strong>Fondo de Prácticas Laborales:</strong> "Practica para la Vida" del Ministerio del Trabajo, en convocatoria abierta.</li>
+        <li><strong>Más info y otras convocatorias:</strong> web.icetex.gov.co/portal</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>📌 Importante:</strong> Las convocatorias de becas abren y cierran durante el año. Revisa periódicamente los sitios oficiales de Unimagdalena y del ICETEX para no perder plazos. La información presentada aquí es la vigente a junio de 2026.
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════
+     TAB 5 · PROCESO DE ADMISIÓN
+═══════════════════════════════════════ -->
+<section id="tab-admision" class="section">
+
+  <div class="sec-header">
+    <div class="sec-eyebrow">Paso a Paso · 2026-II</div>
+    <div class="sec-title">Proceso de Admisión<br>Universidad del Magdalena</div>
+    <div class="sec-sub">Sigue estos pasos exactamente en el orden indicado. <strong>No se requieren intermediarios.</strong> Todo el proceso inicia en línea.</div>
+  </div>
+
+  <!-- VISUAL STEPPER -->
+  <div class="step-bar">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-label">Consulta la oferta</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-label">Paga inscripción</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-label">Diligencia el formulario</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-label">Entrevista</div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-label">Resultados</div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-label">Matrícula</div>
+    </div>
+  </div>
+
+  <!-- STEP CARDS -->
+  <div class="step-cards">
+
+    <div class="step-card">
+      <div class="step-card-num">1</div>
+      <div class="step-card-content">
+        <h4>Consulta la oferta y elige tu programa</h4>
+        <p>Ingresa a <strong>admisiones.unimagdalena.edu.co</strong> y revisa los 35 programas disponibles para 2026-II. Asegúrate de que el programa de tu interés esté en la convocatoria actual.</p>
+        <div class="highlight">🔗 admisiones.unimagdalena.edu.co/VistaAdmisiones.jsp</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-card-num">2</div>
+      <div class="step-card-content">
+        <h4>Paga el derecho de inscripción</h4>
+        <p>El valor de la inscripción para 2026-II es de <strong>$124.500</strong>. Paga únicamente a través de los canales autorizados por la Universidad. El pago debe realizarse hasta el <strong>19 de junio de 2026</strong>.</p>
+        <div class="warn">⚠️ No pagues a terceros. La Universidad no tiene intermediarios autorizados.</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-card-num">3</div>
+      <div class="step-card-content">
+        <h4>Diligencia el formulario de inscripción en línea</h4>
+        <p>Completa el formulario online hasta el <strong>18 de junio de 2026</strong> y carga los siguientes documentos:</p>
+        <p style="margin-top:8px;">
+          · Resultado de la Prueba Saber 11 (ICFES)<br>
+          · Documento de identidad<br>
+          · Diploma de bachiller o constancia de estar cursando grado 11°
+        </p>
+        <div class="highlight">La información debe ser 100% verídica y comprobable.</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-card-num">4</div>
+      <div class="step-card-content">
+        <h4>Presentación de entrevista presencial</h4>
+        <p>Para 2026-II, los aspirantes deben cumplir con <strong>todas las etapas establecidas, incluyendo las entrevistas presenciales</strong>. Esta etapa es orientada por el Programa de Atención Psicológica (PAP) e incluye caracterización de aspectos sociodemográficos, de salud mental e intereses vocacionales.</p>
+        <div class="highlight">📅 Las fechas de entrevista se informan a través de la plataforma de admisiones.</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-card-num">5</div>
+      <div class="step-card-content">
+        <h4>Conoce los resultados</h4>
+        <p>La selección se realiza con base en los <strong>resultados oficiales de las Pruebas Saber 11 (ICFES)</strong> y el cumplimiento de todas las etapas del proceso. Los listados de admitidos se publican en la plataforma de admisiones.</p>
+        <div class="highlight">El mayor puntaje en el ICFES aumenta significativamente tus posibilidades.</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-card-num">6</div>
+      <div class="step-card-content">
+        <h4>Proceso de matrícula y bienvenida</h4>
+        <p>Si eres admitido, sigue el proceso de matrícula financiera y académica según el calendario publicado por la Universidad. ¡Bienvenido a Unimagdalena!</p>
+        <div class="highlight">🎓 Las clases del segundo semestre inician en agosto de 2026.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONTACTO -->
+  <div class="contact-box">
+    <h4>📞 Contacto Admisiones Unimagdalena</h4>
+    <div class="contact-items">
+      <div class="contact-item">🌐 <a href="https://admisiones.unimagdalena.edu.co" target="_blank">admisiones.unimagdalena.edu.co</a></div>
+      <div class="contact-item">📧 <a href="mailto:admisiones@unimagdalena.edu.co">admisiones@unimagdalena.edu.co</a></div>
+      <div class="contact-item">📞 PBX: (57-5) 4381000 · Ext. 3117 · 3221 · 3139</div>
+      <div class="contact-item">📍 Carrera 32 N° 22-08, Bloque Administrativo, 1er piso, Santa Marta</div>
+      <div class="contact-item">🕐 Lunes a viernes: 8:00 a.m. a 12:00 m.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Información verificada a junio de 2026</strong></p>
+  <p>Fuentes oficiales: <a href="https://www.unimagdalena.edu.co" target="_blank">unimagdalena.edu.co</a> · <a href="https://admisiones.unimagdalena.edu.co" target="_blank">admisiones.unimagdalena.edu.co</a> · <a href="https://web.icetex.gov.co" target="_blank">icetex.gov.co</a></p>
+  <p style="margin-top:8px;">Elaborado por <strong>Iralis Torregroza</strong> · Voluntariado al Territorio · Pivijay 2026</p>
+  <p style="margin-top:8px;font-size:11px;opacity:.7;">Esta guía es de carácter informativo. Consulta siempre los sitios oficiales de cada institución para obtener información actualizada sobre valores de matrícula, requisitos y plazos de inscripción, ya que pueden cambiar cada semestre.</p>
+</footer>
+
+<script>
+function showTab(id) {
+  // Ocultar todas las secciones
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  // Desactivar todos los botones
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  // Activar sección y botón
+  document.getElementById('tab-' + id).classList.add('active');
+  // Activar el botón correcto
+  const btns = document.querySelectorAll('.tab-btn');
+  const tabNames = ['unimagdalena', 'otras', 'icetex', 'becas', 'admision'];
+  const idx = tabNames.indexOf(id);
+  if (idx >= 0) btns[idx].classList.add('active');
+  // Scroll al inicio suave
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
